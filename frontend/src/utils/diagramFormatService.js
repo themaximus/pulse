@@ -1,7 +1,7 @@
 // diagramFormatService.js - Сервис стандартизированного формата .diagram (JSON)
-// Спецификация: disposal-diagram-v1.0
+// Спецификация: pulse-diagram-v1.0
 
-export const DIAGRAM_SCHEMA_VERSION = 'disposal-diagram-v1.0';
+export const DIAGRAM_SCHEMA_VERSION = 'pulse-diagram-v1.0';
 
 /**
  * Нормализует ID точек привязки для обратной совместимости (старые 8-точечные и секционные -> единые 4-точечные)
@@ -139,7 +139,7 @@ export function validateAndParseDiagramProject(jsonContent) {
 
   return {
     isValid: true,
-    schema: parsed.$schema || 'legacy-disposal-diagram',
+    schema: parsed.$schema || 'legacy-pulse-diagram',
     title: parsed.title || parsed.name || 'Импортированная схема',
     description: parsed.description || '',
     exportedAt: parsed.exportedAt || null,

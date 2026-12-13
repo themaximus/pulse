@@ -136,7 +136,7 @@ export default function ImportDiagramModal({
                 или кликните для выбора с компьютера
               </span>
               <div className="drop-zone-badge">
-                Поддерживается стандарт <code>disposal-diagram-v1.0</code>
+                Поддерживается стандарт <code>pulse-diagram-v1.0</code>
               </div>
             </div>
           ) : (

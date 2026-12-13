@@ -49,7 +49,7 @@ async function fetchGithubProfile(code, redirectUri) {
     const accessToken = tokenRes.data && tokenRes.data.access_token;
     if (!accessToken) return null;
 
-    const headers = { Authorization: `Bearer ${accessToken}`, 'User-Agent': 'DisposalLogApp' };
+    const headers = { Authorization: `Bearer ${accessToken}`, 'User-Agent': 'PulseApp' };
     const { data: profile } = await fetchJson('https://api.github.com/user', { headers });
 
     let email = profile.email;
