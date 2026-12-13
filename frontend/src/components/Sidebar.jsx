@@ -89,7 +89,9 @@ export default function Sidebar({
           </button>
 
           <button
-            className={`sidebar-nav-btn ${(currentTab === 'workspace' || currentTab === 'boards') ? 'active' : ''}`}
+            className={`sidebar-nav-btn ${(currentTab === 'workspace' || currentTab === 'boards')
+              ? (boards.some(b => String(b.id) === String(currentBoardId)) ? 'open' : 'active')
+              : ''}`}
             onClick={() => handleMobileNavClick(() => onSelectTab('workspace'))}
             title="Рабочее пространство Задачи"
           >
@@ -110,7 +112,7 @@ export default function Sidebar({
           {(currentTab === 'workspace' || currentTab === 'boards') && (
             <div className="sidebar-filter-wrapper" style={{ position: 'relative' }}>
               <button
-                className={`sidebar-nav-btn ${isFilterPanelOpen ? 'active' : ''}`}
+                className={`sidebar-nav-btn ${isFilterPanelOpen ? 'open' : ''}`}
                 onClick={() => {
                   if (isCollapsed) onToggleCollapse();
                   setIsFilterPanelOpen(!isFilterPanelOpen);
@@ -164,7 +166,8 @@ export default function Sidebar({
         <div className="sidebar-boards-header">
           {!isCollapsed && (
             <span className="sidebar-heading">
-              {currentUser ? 'МОИ ДОСКИ' : 'ЛОКАЛЬНЫЕ ДОСКИ'}
+              <span className="ts-dot" style={{ background: '#58a6ff' }} />
+              {currentUser ? 'Мои доски' : 'Локальные доски'}
             </span>
           )}
         </div>
@@ -173,7 +176,7 @@ export default function Sidebar({
           {boards.map(b => (
             <div
               key={b.id}
-              className={`board-item ${String(b.id) === String(currentBoardId) ? 'active' : ''}`}
+              className={`board-item ${(currentTab === 'workspace' || currentTab === 'boards') && String(b.id) === String(currentBoardId) ? 'active' : ''}`}
               onClick={() => handleMobileNavClick(() => onSelectBoard(b.id))}
               style={{ position: 'relative' }}
             >
@@ -189,7 +192,7 @@ export default function Sidebar({
                   </span>
                 )}
                 {!isCollapsed && b.is_offline && (
-                  <span className="offline-badge" style={{ fontSize: '0.62rem', background: 'rgba(56, 139, 253, 0.15)', color: 'var(--github-blue-text)', border: '1px solid rgba(56, 139, 253, 0.3)', padding: '0.05rem 0.3rem', borderRadius: '4px', marginLeft: 'auto' }}>
+                  <span className="offline-badge sidebar-offline-badge">
                     Офлайн
                   </span>
                 )}

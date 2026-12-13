@@ -433,6 +433,225 @@ body {
     margin-bottom: 2rem;
 }
 
+/* Front slogan: verbs in white, the rest muted */
+.hero-slogan {
+    max-width: 760px;
+    margin: 1.5rem 0 2.5rem;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--text-muted);
+    text-wrap: balance;
+}
+
+.hero-slogan span {
+    color: #ffffff;
+}
+
+/* Home: one column, everything on the same left edge */
+.hero-section-wrapper .hero-container-inner {
+    max-width: 940px;
+    align-items: stretch;
+    text-align: left;
+}
+
+/* Slogan + decorative card fan on the right */
+.hero-top-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.hero-top-row .hero-slogan {
+    flex: 1 1 auto;
+    margin-bottom: 0.5rem;
+}
+
+/* Quarter-circle fan: every card pivots on its bottom-right corner,
+   sweeping from upright (left edge) to lying flat (bottom edge). */
+.hero-fan {
+    position: relative;
+    flex: 0 0 310px;
+    height: 230px;
+}
+
+.hero-fan-card {
+    --angle: 0deg;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 130px;
+    height: 180px;
+    border-radius: 12px;
+    background: var(--github-surface);
+    border: 1px solid var(--github-border);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    transform-origin: 100% 100%;
+    transform: rotate(var(--angle));
+    transition: transform 0.3s ease;
+}
+
+.hero-fan-card:nth-child(1) { --angle: 0deg; background: #1c2129; }
+.hero-fan-card:nth-child(2) { --angle: 22.5deg; background: #21262e; }
+.hero-fan-card:nth-child(3) { --angle: 45deg; background: #262c35; }
+.hero-fan-card:nth-child(4) { --angle: 67.5deg; background: #2b323c; }
+.hero-fan-card:nth-child(5) { --angle: 90deg; background: #313844; border-color: #4a525d; }
+
+.hero-fan-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: left;
+    overflow: hidden;
+}
+
+.fan-col {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 9px;
+    color: #8b949e;
+    white-space: nowrap;
+}
+
+.fan-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.fan-title {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #e6edf3;
+}
+
+.fan-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.fan-lines span {
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(139, 148, 158, 0.25);
+}
+
+.fan-foot {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9px;
+    color: #8b949e;
+}
+
+.fan-stars span { color: #3d444d; font-size: 10px; }
+.fan-stars span.on { color: #d29922; }
+
+.hero-fan:hover .hero-fan-card {
+    transform: rotate(calc(var(--angle) * 0.94));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-fan-card { transition: none; }
+}
+
+/* Home blocks in the same look as the fan task cards */
+.task-style.hero-welcome-card,
+.task-style.feature-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #262c35;
+    border: 1px solid #3d444d;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    text-align: left;
+}
+
+.task-style.hero-welcome-card { padding: 1.25rem 1.5rem; }
+.task-style.feature-card { padding: 1rem 1.1rem; }
+
+.task-style.feature-card:hover {
+    border-color: #4a525d;
+    background: #2b323c;
+    transform: translateY(-2px);
+}
+
+.ts-foot.ts-foot-end { justify-content: flex-end; }
+
+.ts-col {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #8b949e;
+}
+
+.ts-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.ts-title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #e6edf3;
+    margin: 0;
+}
+
+.task-style.hero-welcome-card .ts-title { font-size: 18px; }
+
+.ts-desc {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #8b949e;
+    margin: 0;
+}
+
+.ts-foot {
+    margin-top: auto;
+    padding-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: 12px;
+    color: #8b949e;
+}
+
+.task-style.hero-welcome-card .ts-foot { padding-top: 10px; }
+
+.ts-stars span { color: #3d444d; font-size: 14px; }
+.ts-stars span.on { color: #d29922; }
+
+.ts-sub {
+    display: inline-flex;
+    align-items: center;
+}
+
+.ts-sub .material-symbols-outlined { font-size: 18px; color: #8b949e; }
+
+@media (max-width: 768px) {
+    .task-style.hero-welcome-card .ts-sub { display: none; }
+    .task-style.hero-welcome-card .hero-actions { width: 100%; }
+}
+
+@media (max-width: 1200px) {
+    .hero-fan { display: none; }
+}
+
 /* Hero Section inside Sidebar Workspace Layout */
 .hero-section-wrapper {
     flex: 1;
@@ -2122,6 +2341,11 @@ body {
     .hero-subheadline {
         font-size: 0.88rem;
         margin-bottom: 1.5rem;
+    }
+
+    .hero-slogan {
+        font-size: 1.55rem;
+        margin: 0.5rem 0 1.5rem;
     }
 
     .hero-welcome-card {
@@ -6441,4 +6665,237 @@ select,
     border-radius: 2px !important;
     background: #58a6ff !important;
     border: 1px solid #ffffff !important;
+}
+
+/* ------------------------------------------------------------------
+   Sidebar in the task-card look (same tones as the home cards)
+   ------------------------------------------------------------------ */
+.boards-sidebar {
+    background: #161b22;
+    border-right: 1px solid #30363d;
+}
+
+.boards-sidebar .sidebar-top-group,
+.boards-sidebar .sidebar-footer {
+    background: #161b22;
+    border-color: #30363d;
+}
+
+/* Nav: active item is a small graphite card, no blue */
+.boards-sidebar .sidebar-nav-btn {
+    border-radius: 10px;
+    color: #8b949e;
+    font-weight: 600;
+}
+
+.boards-sidebar .sidebar-nav-btn:hover {
+    background: #1c2129;
+    color: #e6edf3;
+}
+
+.boards-sidebar .sidebar-nav-btn.active {
+    background: #262c35;
+    border: 1px solid #4a525d;
+    color: #e6edf3;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.boards-sidebar .sidebar-nav-btn.active .material-symbols-outlined {
+    color: #e6edf3;
+}
+
+/* Section heading like a card column label */
+.boards-sidebar .sidebar-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #8b949e;
+}
+
+/* Boards as task cards */
+.boards-sidebar .board-item {
+    background: #1c2129;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    color: #c9d1d9;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.boards-sidebar .board-item:hover {
+    background: #21262e;
+    border-color: #3d444d;
+    color: #e6edf3;
+}
+
+.boards-sidebar .board-item.active {
+    background: #262c35;
+    border-color: #4a525d;
+    color: #e6edf3;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.boards-sidebar .board-item-icon {
+    color: #8b949e;
+}
+
+.boards-sidebar .board-item.active .board-item-icon {
+    color: #e6edf3;
+}
+
+.sidebar-offline-badge {
+    margin-left: auto;
+    padding: 0 6px;
+    border: 1px solid #3d444d;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 17px;
+    color: #8b949e;
+    white-space: nowrap;
+}
+
+/* "Create board" as an empty card slot */
+.boards-sidebar .btn-new-board {
+    background: transparent;
+    border: 1px dashed #3d444d;
+    border-radius: 10px;
+    color: #8b949e;
+    font-weight: 600;
+}
+
+.boards-sidebar .btn-new-board:hover {
+    background: #1c2129;
+    border-color: #4a525d;
+    color: #e6edf3;
+}
+
+/* Footer */
+.boards-sidebar .btn-sidebar-settings-full {
+    border-radius: 10px;
+    color: #8b949e;
+}
+
+.boards-sidebar .btn-sidebar-settings-full:hover {
+    background: #1c2129;
+    color: #e6edf3;
+}
+
+.boards-sidebar .btn-sidebar-login {
+    border-radius: 10px;
+}
+
+.boards-sidebar .sidebar-user-widget {
+    border-radius: 10px;
+}
+
+/* Collapsed sidebar: every control is a centered 40x40 square */
+.boards-sidebar.collapsed .sidebar-nav-btn,
+.boards-sidebar.collapsed .board-item,
+.boards-sidebar.collapsed .btn-new-board,
+.boards-sidebar.collapsed .btn-sidebar-settings-full,
+.boards-sidebar.collapsed .btn-sidebar-login {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px;
+    padding: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center !important;
+    gap: 0 !important;
+    flex: 0 0 auto;
+}
+
+.boards-sidebar.collapsed .board-item > div {
+    flex: 0 0 auto !important;
+    justify-content: center;
+    gap: 0 !important;
+}
+
+.boards-sidebar.collapsed .board-item-icon {
+    width: auto;
+    margin: 0;
+}
+
+.boards-sidebar.collapsed .btn-sidebar-login .material-symbols-outlined,
+.boards-sidebar.collapsed .btn-new-board .material-symbols-outlined {
+    margin: 0 !important;
+}
+
+.boards-sidebar.collapsed .sidebar-nav-section,
+.boards-sidebar.collapsed .sidebar-content,
+.boards-sidebar.collapsed .sidebar-footer {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    align-items: center;
+}
+
+/* "View and filters" panel: options as compact card rows */
+.boards-sidebar .sidebar-filter-panel {
+    background: #1c2129;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    padding: 8px;
+}
+
+.boards-sidebar .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.boards-sidebar .filter-title {
+    padding: 2px 6px 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #8b949e;
+}
+
+.boards-sidebar .filter-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 32px;
+    padding: 0 8px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: #8b949e;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.boards-sidebar .filter-option .material-symbols-outlined {
+    font-size: 18px;
+}
+
+.boards-sidebar .filter-option:hover {
+    background: #21262e;
+    color: #e6edf3;
+}
+
+.boards-sidebar .filter-option.active {
+    background: #262c35;
+    border-color: #4a525d;
+    color: #e6edf3;
+}
+
+.boards-sidebar .filter-option:focus-visible {
+    outline: 2px solid #58a6ff;
+    outline-offset: 1px;
+}
+
+.boards-sidebar .sidebar-nav-btn.open {
+    color: #e6edf3;
 }

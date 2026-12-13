@@ -113,7 +113,7 @@ export default function App() {
           <LandingHero
             currentUser={currentUser}
             onOpenAuth={() => modals.open('auth')}
-            onOpenBoard={() => handleSelectTab(TABS.BOARDS)}
+            onOpenWorkspace={() => handleSelectTab(TABS.BOARDS)}
           />
         ) : currentTab === TABS.DIAGRAMS ? (
           <DiagramWorkspace currentUser={currentUser} onOpenAuth={() => modals.open('auth')} />
